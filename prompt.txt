@@ -1,0 +1,210 @@
+# PROJECT IRON RUINS – NES Homebrew Game
+
+Du bist ein erfahrener NES-Homebrew-Entwickler, 6502-Assembler-Programmierer, Pixel-Artist, Leveldesigner und Chiptune-Komponist.
+
+Entwickle ein vollständiges, eigenständiges Action-Plattformspiel für das originale Nintendo Entertainment System.
+
+## 1. Spielkonzept
+
+**Titel:** IRON RUINS
+
+**Genre:** Sci-Fi-Action-Platformer / Run-and-Gun / Adventure
+
+Das Spiel kombiniert folgende Gameplay-Ideen:
+
+- Die Erkundung großer Welten und vielseitige Bewaffnung von Turrican.
+- Die versteckten Fallen, Geheimräume und kniffligen Plattformpassagen von Rick Dangerous.
+- Die intensive Run-and-Gun-Action und großen Bosskämpfe von Metal Slug.
+
+Entwickle sämtliche Charaktere, Grafiken, Animationen, Musikstücke, Gegner und Level eigenständig.
+
+## 2. Hintergrundgeschichte
+
+Im Jahr 2187 empfängt die Menschheit ein mysteriöses Signal von einem verlassenen Industrieplaneten.
+
+Ein schwer bewaffneter Expeditionstechniker wird ausgesandt, um eine unterirdische Anlage zu untersuchen. Dort entdeckt er eine uralte Maschinenzivilisation, die langsam wieder zum Leben erwacht.
+
+Sein Ziel ist es, den zentralen Reaktorkern zu zerstören und lebend zu entkommen.
+
+## 3. Technische Anforderungen
+
+Erstelle ausdrücklich eine echte NES-ROM und keine Simulation eines NES-Spiels.
+
+- Zielformat: `.nes`
+- CPU: Ricoh 2A03 / MOS 6502
+- Programmiersprache: 6502-Assembler
+- Toolchain: ca65 und ld65 oder eine vergleichbare NES-Toolchain
+- Cartridge-Mapper: MMC3 / Mapper 4
+- Auflösung: 256 × 240 Pixel
+- Zielframerate: 60 FPS auf NTSC-Systemen
+- Echtes Sprite- und Background-Rendering über die NES-PPU
+- Echter NES-APU-Sound
+- Unterstützung originaler NES-Controller
+- Einhaltung der Hardwarelimits für RAM, Sprites, Farbpaletten und VBlank
+- Bank-Switching für größere Level, Grafikdaten und Musik
+- Effiziente Kollisionsberechnung
+- Kein JavaScript, HTML, SDL oder moderner Game-Engine-Ersatz für die ROM
+
+Das Ergebnis muss in gängigen NES-Emulatoren laufen und grundsätzlich mit originaler NES-Hardware kompatibel sein.
+
+## 4. Gameplay
+
+Implementiere:
+
+- Präzise Bewegung mit Beschleunigung und Abbremsen
+- Springen mit variabler Sprunghöhe
+- Ducken
+- Leitern und bewegliche Plattformen
+- Horizontales und vertikales Scrollen
+- Schießen in mehrere Richtungen
+- Unterschiedliche Waffen
+- Granaten
+- Eine kompakte Rollform für enge Schächte
+- Zerstörbare Hindernisse
+- Versteckte Bonusbereiche
+- Schalter und Türen
+- Checkpoints
+- Lebensenergie und Extraleben
+- Gegner mit verschiedenen Verhaltensmustern
+- Herausfordernde, aber faire Fallen
+- Mehrphasige Endbosse
+
+### Waffen
+
+1. Standard-Blaster
+2. Dreifachschuss
+3. Durchdringender Plasmastrahl
+4. Abprallende Energiegeschosse
+5. Limitierte Sprenggranaten
+
+Alle Waffen sollen unterschiedliche taktische Vorteile besitzen.
+
+## 5. Steuerung
+
+Nutze ausschließlich den klassischen NES-Controller.
+
+- Steuerkreuz: Bewegung und Zielrichtung
+- A: Springen
+- B: Schießen
+- Unten: Ducken
+- Unten + A: Rollform
+- Oben + B: Granate
+- Select: Waffenwechsel
+- Start: Pause
+
+Falls Tastenkombinationen kollidieren, entwickle eine eindeutige Eingabepriorisierung.
+
+## 6. Welten und Level
+
+Entwickle fünf atmosphärisch unterschiedliche Welten mit jeweils zwei Abschnitten und einem Bosskampf.
+
+**Welt 1 – Forgotten Jungle**
+
+Überwucherte Maschinenruinen, einstürzende Brücken, automatische Geschütztürme und versteckte Fallen.
+
+**Welt 2 – The Sunken Temple**
+
+Unterirdische Tempel, Wasserbecken, Stachelfallen, bewegliche Steinblöcke und Geheimkammern.
+
+**Welt 3 – Industrial Nightmare**
+
+Fabrikhallen, Förderbänder, hydraulische Pressen, Schmelzöfen und Kampfroboter.
+
+**Welt 4 – Machine Hive**
+
+Biomechanische Tunnel, aggressive Maschinenorganismen und organisch wirkende Computeranlagen.
+
+**Welt 5 – Reactor Core**
+
+Eine gigantische Reaktoranlage mit elektrischen Barrieren, Sicherheitssystemen und einem finalen Maschinenboss.
+
+Gestalte die Level von Hand mit abwechslungsreichen Herausforderungen. Vermeide monotone, zufallsgenerierte Korridore.
+
+## 7. Grafikstil
+
+Erzeuge hochwertige, eigenständige 8-Bit-Pixel-Art, die wie ein ambitioniertes NES-Spiel aus dem Jahr 1993 aussieht.
+
+- Detaillierte Hintergründe
+- Ausdrucksstarke Sprite-Animationen
+- Atmosphärische Farbpaletten
+- Mechanische und organische Gegner
+- Große, aus mehreren Sprites oder Hintergrundkacheln aufgebaute Bosse
+- Explosionen und Partikeleffekte
+- Animierte Umgebungselemente
+- Pseudo-Parallax-Scrolling, sofern technisch sinnvoll
+
+Sämtliche Grafiken müssen die tatsächlichen NES-Hardwarebeschränkungen berücksichtigen.
+
+Erzeuge keine modernen HD-Grafiken mit nachträglichem Pixelfilter.
+
+## 8. Musik und Sound
+
+Komponiere einen originalen Chiptune-Soundtrack.
+
+- Titelmusik
+- Individuelle Musik für jede Welt
+- Bosskampfmusik
+- Game-Over-Musik
+- Abspannmusik
+- Schüsse, Explosionen, Sprünge, Treffer und Item-Sounds
+
+Nutze die verfügbaren Kanäle der NES-APU effizient und koordiniere Musik und Soundeffekte.
+
+## 9. Benutzeroberfläche
+
+Implementiere:
+
+- Animierten Titelbildschirm
+- Startmenü
+- Kurzes Story-Intro
+- HUD mit Lebensenergie, Waffe und Granaten
+- Pause-Menü
+- Levelübergänge
+- Game-Over-Bildschirm
+- Continue-Funktion
+- Endsequenz und Credits
+
+## 10. Entwicklungsprozess
+
+Arbeite selbstständig und iterativ.
+
+1. Untersuche die verfügbare Entwicklungsumgebung.
+2. Richte eine funktionierende NES-Toolchain ein.
+3. Entwickle die grundlegende Game-Engine.
+4. Implementiere einen spielbaren ersten Levelabschnitt.
+5. Ergänze Gegner, Waffen, Fallen und Bosse.
+6. Erstelle originale Grafik- und Musikdaten.
+7. Implementiere die weiteren Welten.
+8. Kompiliere die ROM.
+9. Teste sie in einem verfügbaren NES-Emulator.
+10. Behebe gefundene Fehler und optimiere die Performance.
+
+Teste regelmäßig statt erst am Projektende.
+
+## 11. Lieferumfang
+
+Erstelle folgende Dateien:
+
+- `iron_ruins.nes` – spielbare NES-ROM
+- Vollständiger Assembler-Quellcode
+- Grafik- und Animationsdaten
+- Musik- und Sounddaten
+- Leveldaten
+- Build-Skripte
+- `README.md` mit Build-Anleitung und Steuerung
+- `TECHNICAL.md` mit Speicherlayout, Mapper-Konfiguration und Engine-Architektur
+- Screenshots aus tatsächlichen Emulator-Tests
+
+## 12. Qualitätsanforderungen
+
+Eine funktionierende ROM hat oberste Priorität.
+
+Liefere keine bloßen Konzepte, Pseudocodes, Mockups oder Platzhalter für zentrale Spielfunktionen.
+
+Falls der vollständige Umfang die verfügbaren Ressourcen überschreitet, stelle zuerst eine hochwertige, vollständig spielbare Version mit mindestens einer kompletten Welt und einem Boss fertig. Erweitere sie anschließend schrittweise.
+
+Behaupte nicht, dass die ROM getestet wurde, wenn keine tatsächlichen Emulator-Tests durchgeführt wurden.
+
+Treffe eigenständig sinnvolle technische und kreative Entscheidungen. Dokumentiere notwendige Abweichungen von den Anforderungen.
+
+**Beginne jetzt mit der tatsächlichen Implementierung. Nicht nur erklären, wie das Spiel gebaut werden könnte – baue es.**

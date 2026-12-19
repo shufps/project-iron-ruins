@@ -1,0 +1,7 @@
+dofile(os.getenv('RUINS')..'/tests/common.lua')
+emu.speedmode("normal")
+run(160)
+press("start")
+press("start")
+run(120,{B=true})
+finish()
